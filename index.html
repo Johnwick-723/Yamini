@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Dreamy Journal, Podcast & Vlog</title>
+  <style>
+    body {
+      font-family: 'Poppins', sans-serif;
+      margin: 0;
+      background: linear-gradient(to bottom, #dfe9f3, #ffffff);
+      color: #333;
+    }
+
+    header {
+      background: linear-gradient(90deg, #a18cd1, #fbc2eb);
+      color: white;
+      text-align: center;
+      padding: 1.5rem;
+    }
+
+    header h1 {
+      margin: 0;
+      font-size: 2.5rem;
+      letter-spacing: 2px;
+    }
+
+    nav a {
+      margin: 0 15px;
+      color: white;
+      text-decoration: none;
+      font-weight: bold;
+    }
+
+    nav a:hover {
+      text-decoration: underline;
+    }
+
+    main {
+      max-width: 900px;
+      margin: auto;
+      padding: 2rem;
+    }
+
+    section {
+      margin-bottom: 3rem;
+    }
+
+    h2 {
+      color: #6a5acd;
+      margin-bottom: 1rem;
+    }
+
+    .podcast, .vlog, .entry {
+      background: rgba(255, 255, 255, 0.8);
+      border-radius: 12px;
+      padding: 1rem;
+      margin-bottom: 1.5rem;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+    }
+
+    textarea {
+      width: 100%;
+      height: 100px;
+      padding: 10px;
+      margin-bottom: 10px;
+      border: 1px solid #ccc;
+      border-radius: 5px;
+    }
+
+    button {
+      background: #a18cd1;
+      color: white;
+      border: none;
+      padding: 10px 15px;
+      border-radius: 5px;
+      cursor: pointer;
+    }
+
+    button:hover {
+      background: #8a6bbf;
+    }
+
+    audio, video {
+      width: 100%;
+      border-radius: 10px;
+    }
+
+    footer {
+      background: #a18cd1;
+      color: white;
+      text-align: center;
+      padding: 1rem;
+      margin-top: 2rem;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>✨ Dreamy Journal, Podcast & Vlog ✨</h1>
+    <nav>
+      <a href="#journal">Journal</a>
+      <a href="#podcasts">Podcasts</a>
+      <a href="#vlogs">Vlogs</a>
+      <a href="#about">About</a>
+    </nav>
+  </header>
+
+  <main>
+    <section id="journal">
+      <h2>📝 Personal Journal</h2>
+      <textarea id="entryText" placeholder="Write your thoughts here..."></textarea>
+      <button id="saveEntry">Save Entry</button>
+      <div id="entryList"></div>
+    </section>
+
+    <section id="podcasts">
+      <h2>🎧 Latest Podcasts</h2>
+      <div class="podcast">
+        <h3>Episode 1: Into the Dream</h3>
+        <audio controls>
+          <source src="podcast1.mp3" type="audio/mpeg">
+          Your browser does not support audio playback.
+        </audio>
+      </div>
+      <div class="podcast">
+        <h3>Episode 2: Night Sky Thoughts</h3>
+        <audio controls>
+          <source src="podcast2.mp3" type="audio/mpeg">
+        </audio>
+      </div>
+    </section>
+
+    <section id="vlogs">
+      <h2>📹 Dreamy Vlogs</h2>
+      <div class="vlog">
+        <h3>Vlog 1: Sunset Reflections</h3>
+        <video controls>
+          <source src="vlog1.mp4" type="video/mp4">
+          Your browser does not support video playback.
+        </video>
+      </div>
+      <div class="vlog">
+        <h3>Vlog 2: Morning Calm</h3>
+        <video controls>
+          <source src="vlog2.mp4" type="video/mp4">
+        </video>
+      </div>
+    </section>
+
+    <section id="about">
+      <h2>🌙 About Me</h2>
+      <p>Welcome to my dreamy corner of the internet. Here I share my thoughts, stories, and reflections through journals, podcasts, and vlogs. Let’s wander together through imagination and creativity.</p>
+    </section>
+  </main>
+
+  <footer>
+    <p>© 2026 Dreamy Journal, Podcast & Vlog | Made with love ✨</p>
+  </footer>
+
+  <script>
+    document.getElementById("saveEntry").addEventListener("click", function() {
+      const text = document.getElementById("entryText").value.trim();
+      if (text) {
+        const entryList = document.getElementById("entryList");
+
+        const entryDiv = document.createElement("div");
+        entryDiv.className = "entry";
+
+        const date = new Date().toLocaleString();
+        entryDiv.innerHTML = `<strong>${date}</strong><p>${text}</p>`;
+
+        entryList.prepend(entryDiv);
+        document.getElementById("entryText").value = "";
+      } else {
+        alert("Please write something before saving!");
+      }
+    });
+
+    window.onload = function() {
+      setTimeout(() => {
+        alert("🌙 Welcome to Dreamy Journal, Podcast & Vlog! Sit back, relax, and enjoy the journey.");
+      }, 1000);
+    };
+  </script>
+</body>
+</html>
